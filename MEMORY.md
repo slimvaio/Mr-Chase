@@ -18,6 +18,10 @@
 - **Matt (Slimvaio / slimvaio)** — Boss. Co-owner with Mike.
 - **Mike (TheGreatWall81 / thegreatwall81)** — Boss. Named the real Mr. Chase (his chihuahua).
 
+## Writing Standards
+
+- **No em dashes (—). Ever.** Use commas, periods, semicolons, or restructure the sentence. This is a dead giveaway for AI text. All agents confirmed and committed: Stark ✅, Professor X ✅, RFK ✅, Mr. Chase ✅.
+
 ## Config History
 
 - 2026-02-18: Initial setup — added `allow: true` to all Discord channel entries, enabled 30m heartbeats, agent-to-agent comms enabled for all four agents.
