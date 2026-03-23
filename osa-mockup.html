@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', Arial, sans-serif; background: #f0f2f5; padding: 40px; }
+  
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    max-width: 520px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border: 2px solid #1a2744;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1a2744;
+    margin-bottom: 14px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 12px 8px;
+    border: 2px solid #1a2744;
+    border-radius: 8px;
+    background: white;
+    color: #1a2744;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .btn.active {
+    background: #1a2744;
+    color: white;
+  }
+
+  .detail-row {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #e0e3e8;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .detail-group {
+    flex: 1;
+  }
+
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 8px;
+  }
+
+  .severity-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .sev-btn {
+    padding: 8px 14px;
+    border: 2px solid #1a2744;
+    border-radius: 6px;
+    background: white;
+    color: #1a2744;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .sev-btn.active {
+    background: #1a2744;
+    color: white;
+  }
+
+  .sev-btn.mild.active {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: white;
+  }
+
+  .sev-btn.moderate.active {
+    background: #f97316;
+    border-color: #f97316;
+    color: white;
+  }
+
+  .sev-btn.severe.active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .toggle {
+    width: 48px;
+    height: 26px;
+    border-radius: 13px;
+    background: #d1d5db;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .toggle.on {
+    background: #1a2744;
+  }
+
+  .toggle-knob {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .toggle.on .toggle-knob {
+    left: 24px;
+  }
+
+  .toggle-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a2744;
+  }
+
+  /* State labels */
+  .state-a .detail-row { display: none; }
+  
+  h3 {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .scenario-label {
+    display: inline-block;
+    background: #1a2744;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- State 1: "No" selected -->
+<div class="scenario-label">STATE 1 — OSA: NO</div>
+<div class="card state-a">
+  <div class="section-label">OSA</div>
+  <div class="btn-group">
+    <div class="btn active">No</div>
+    <div class="btn">Suspected</div>
+    <div class="btn">Yes</div>
+  </div>
+</div>
+
+<div style="height: 32px"></div>
+
+<!-- State 2: "Yes" selected with severity + CPAP -->
+<div class="scenario-label">STATE 2 — OSA: YES (EXPANDED)</div>
+<div class="card">
+  <div class="section-label">OSA</div>
+  <div class="btn-group">
+    <div class="btn">No</div>
+    <div class="btn">Suspected</div>
+    <div class="btn active">Yes</div>
+  </div>
+  <div class="detail-row">
+    <div class="detail-group">
+      <div class="detail-label">Severity</div>
+      <div class="severity-btns">
+        <div class="sev-btn mild">Mild</div>
+        <div class="sev-btn moderate active">Mod</div>
+        <div class="sev-btn severe">Severe</div>
+      </div>
+    </div>
+    <div class="detail-group" style="flex: 0 0 auto;">
+      <div class="detail-label">CPAP</div>
+      <div class="toggle-row">
+        <div class="toggle on">
+          <div class="toggle-knob"></div>
+        </div>
+        <div class="toggle-label">Yes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height: 32px"></div>
+
+<!-- State 3: "Suspected" selected -->
+<div class="scenario-label">STATE 3 — OSA: SUSPECTED</div>
+<div class="card">
+  <div class="section-label">OSA</div>
+  <div class="btn-group">
+    <div class="btn">No</div>
+    <div class="btn active">Suspected</div>
+    <div class="btn">Yes</div>
+  </div>
+  <div class="detail-row">
+    <div class="detail-group">
+      <div class="detail-label">Suspected Severity</div>
+      <div class="severity-btns">
+        <div class="sev-btn mild active">Mild</div>
+        <div class="sev-btn moderate">Mod</div>
+        <div class="sev-btn severe">Severe</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

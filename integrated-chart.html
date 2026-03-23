@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; padding: 20px; background: #f0f0f0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .chart { width: 1100px; background: white; border-radius: 6px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); overflow: hidden; }
+
+  /* Top patient bar */
+  .patient-bar { background: #1a2744; color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .patient-bar .left { display: flex; gap: 28px; align-items: baseline; }
+  .patient-bar .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8899bb; }
+  .patient-bar .value { font-size: 15px; font-weight: 700; }
+  .patient-bar .right { display: flex; gap: 20px; }
+  .patient-bar .stat { text-align: center; }
+
+  .chart-body { padding: 16px 24px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Vitals section */
+  .section { border: 2px solid #ddd; border-radius: 6px; overflow: hidden; }
+  .section-header { padding: 8px 14px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: white; }
+  .section-body { padding: 12px 14px; }
+
+  .vitals-header { background: #2c3e50; }
+  .vitals-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .vital-item { text-align: center; padding: 8px; background: #f8f9fa; border-radius: 4px; }
+  .vital-label { font-size: 10px; text-transform: uppercase; color: #888; letter-spacing: 1px; }
+  .vital-value { font-size: 20px; font-weight: 800; color: #1a2744; }
+  .vital-unit { font-size: 11px; color: #999; }
+
+  /* Airway section */
+  .airway-header { background: #2980b9; }
+  .airway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .airway-item { display: flex; justify-content: space-between; padding: 5px 8px; background: #ebf5fb; border-radius: 3px; font-size: 13px; }
+  .airway-label { color: #555; }
+  .airway-value { font-weight: 700; color: #2980b9; }
+
+  /* Emergency drug section - spans full width */
+  .emergency-section { grid-column: 1 / -1; border-color: #c0392b; }
+  .emergency-header-bar { background: #c0392b; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .emergency-header-bar h3 { margin: 0; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: white; }
+  .rt { padding: 3px 12px; font-weight: 700; font-size: 12px; border-radius: 4px; border: 2px solid white; display: inline-block; }
+  .rt.active { background: white; color: #c0392b; }
+  .rt.off { background: transparent; color: white; }
+  .route-toggles { display: flex; gap: 5px; }
+  .emergency-body { padding: 12px 16px 16px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; justify-content: center; }
+  .tab { padding: 6px 22px; border-radius: 5px; font-weight: 700; font-size: 13px; }
+  .tab.active { background: #c0392b; color: white; }
+  .tab.inactive { background: #e0e0e0; color: #aaa; border: 1px solid #ccc; }
+  .drugs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 30px; }
+  .drug-row { display: flex; align-items: baseline; padding: 6px 10px; border-radius: 4px; background: #fdf2f1; gap: 5px; }
+  .drug-name { font-weight: 600; color: #1a2744; font-size: 13px; }
+  .drug-dose { font-weight: 800; color: #c0392b; font-size: 13px; }
+  .drug-route { font-weight: 700; color: #1a2744; font-size: 12px; }
+  .drug-basis { font-size: 10px; color: #888; font-style: italic; margin-left: auto; }
+
+  /* Fluid/IO section */
+  .fluid-header { background: #27ae60; }
+  .fluid-grid { display: flex; flex-direction: column; gap: 6px; }
+  .fluid-item { display: flex; justify-content: space-between; padding: 5px 8px; background: #eafaf1; border-radius: 3px; font-size: 13px; }
+  .fluid-label { color: #555; }
+  .fluid-value { font-weight: 700; color: #27ae60; }
+
+  /* Notes section */
+  .notes-header { background: #8e44ad; }
+  .notes-body { font-size: 13px; color: #555; line-height: 1.6; }
+  .notes-body .placeholder { color: #bbb; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="chart">
+  <!-- Patient Info Bar -->
+  <div class="patient-bar">
+    <div class="left">
+      <div><div class="label">Patient</div><div class="value">████████, ████</div></div>
+      <div><div class="label">MRN</div><div class="value">███████</div></div>
+      <div><div class="label">DOB</div><div class="value">██/██/████</div></div>
+      <div><div class="label">Allergies</div><div class="value" style="color:#e74c3c;">NKDA</div></div>
+    </div>
+    <div class="right">
+      <div class="stat"><div class="label">Weight</div><div class="value">84.8 kg</div></div>
+      <div class="stat"><div class="label">ASA</div><div class="value">II</div></div>
+    </div>
+  </div>
+
+  <div class="chart-body">
+    <!-- Vitals -->
+    <div class="section">
+      <div class="section-header vitals-header">Vitals</div>
+      <div class="section-body">
+        <div class="vitals-grid">
+          <div class="vital-item"><div class="vital-label">HR</div><div class="vital-value">72</div><div class="vital-unit">bpm</div></div>
+          <div class="vital-item"><div class="vital-label">BP</div><div class="vital-value">120/78</div><div class="vital-unit">mmHg</div></div>
+          <div class="vital-item"><div class="vital-label">SpO2</div><div class="vital-value">99</div><div class="vital-unit">%</div></div>
+          <div class="vital-item"><div class="vital-label">Temp</div><div class="vital-value">36.8</div><div class="vital-unit">°C</div></div>
+          <div class="vital-item"><div class="vital-label">ETCO2</div><div class="vital-value">35</div><div class="vital-unit">mmHg</div></div>
+          <div class="vital-item"><div class="vital-label">RR</div><div class="vital-value">14</div><div class="vital-unit">/min</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Airway -->
+    <div class="section">
+      <div class="section-header airway-header">Airway</div>
+      <div class="section-body">
+        <div class="airway-grid">
+          <div class="airway-item"><span class="airway-label">Mallampati</span><span class="airway-value">II</span></div>
+          <div class="airway-item"><span class="airway-label">ETT Size</span><span class="airway-value">7.5</span></div>
+          <div class="airway-item"><span class="airway-label">Blade</span><span class="airway-value">MAC 3</span></div>
+          <div class="airway-item"><span class="airway-label">Cuff</span><span class="airway-value">22 cm</span></div>
+          <div class="airway-item"><span class="airway-label">View</span><span class="airway-value">Grade I</span></div>
+          <div class="airway-item"><span class="airway-label">Attempts</span><span class="airway-value">1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emergency Drugs - Full Width -->
+    <div class="emergency-section section">
+      <div class="emergency-header-bar">
+        <h3>Emergency Drug Calculations</h3>
+        <div class="route-toggles"><div class="rt active">IV</div><div class="rt off">IM</div></div>
+      </div>
+      <div class="emergency-body">
+        <div class="tabs">
+          <div class="tab active">Emergency</div>
+          <div class="tab inactive">Reversals</div>
+          <div class="tab inactive">MH</div>
+        </div>
+        <div class="drugs">
+          <div class="drug-row"><span class="drug-name">Succinylcholine</span><span class="drug-dose">127.2 mg</span><span class="drug-route">IV</span><span class="drug-basis">(1.5 mg/kg)</span></div>
+          <div class="drug-row"><span class="drug-name">Atropine</span><span class="drug-dose">0.50 mg</span><span class="drug-route">IV</span><span class="drug-basis">(standard dose)</span></div>
+          <div class="drug-row"><span class="drug-name">Epi-cardiac</span><span class="drug-dose">1.0 mg</span><span class="drug-route">IV</span><span class="drug-basis">(ACLS standard)</span></div>
+          <div class="drug-row"><span class="drug-name">Benadryl</span><span class="drug-dose">50.0 mg</span><span class="drug-route">IV</span><span class="drug-basis">(0.5–1 mg/kg)</span></div>
+          <div class="drug-row"><span class="drug-name">Dextrose 50%</span><span class="drug-dose">50.0 mL</span><span class="drug-route">IV</span><span class="drug-basis">(25 g = 0.5 g/kg)</span></div>
+          <div class="drug-row"><span class="drug-name">Epi-broncho</span><span class="drug-dose">0.30 mg</span><span class="drug-route">IV</span><span class="drug-basis">(3–5 mcg/kg)</span></div>
+          <div class="drug-row"><span class="drug-name">Rocuronium</span><span class="drug-dose">84.8 mg</span><span class="drug-route">IV</span><span class="drug-basis">(1.0 mg/kg)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fluids / I&O -->
+    <div class="section">
+      <div class="section-header fluid-header">Fluids / I&O</div>
+      <div class="section-body">
+        <div class="fluid-grid">
+          <div class="fluid-item"><span class="fluid-label">LR</span><span class="fluid-value">1200 mL</span></div>
+          <div class="fluid-item"><span class="fluid-label">EBL</span><span class="fluid-value">150 mL</span></div>
+          <div class="fluid-item"><span class="fluid-label">Urine Output</span><span class="fluid-value">350 mL</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="section">
+      <div class="section-header notes-header">Notes</div>
+      <div class="section-body">
+        <div class="notes-body">
+          <div class="placeholder">Procedure notes, events, complications...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

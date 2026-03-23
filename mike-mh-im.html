@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; padding: 20px; background: white; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .card { width: 960px; border: 3px solid #d35400; border-radius: 10px; overflow: hidden; }
+  .header { background: #d35400; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .header h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+  .toggles { display: flex; gap: 6px; }
+  .toggle { padding: 4px 16px; font-weight: 700; font-size: 13px; border-radius: 4px; border: 2px solid white; }
+  .toggle.on { background: white; color: #d35400; }
+  .toggle.off { background: transparent; color: white; }
+  .body { padding: 14px 20px 20px; }
+  .tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 14px; }
+  .tab { padding: 7px 26px; border-radius: 6px; font-weight: 700; font-size: 14px; border: 1px solid #ccc; background: #e8e8e8; color: #999; }
+  .tab.active { background: #d35400; color: white; border-color: #d35400; }
+  .drug-row { padding: 7px 12px; border-radius: 5px; background: #fef5ee; font-size: 14px; display: flex; align-items: baseline; gap: 4px; max-width: 480px; opacity: 0.4; }
+  .dn { font-weight: 700; color: #1a2744; }
+  .dd { font-weight: 800; color: #d35400; }
+  .iv-only { font-size: 11px; font-weight: 700; color: #999; font-style: italic; }
+  .db { font-size: 11px; color: #999; font-style: italic; margin-left: auto; }
+  .warn { padding: 5px 12px 5px 10px; font-size: 12px; max-width: 480px; display: flex; align-items: center; gap: 6px; background: #fff3cd; border-left: 3px solid #d35400; border-radius: 3px; margin-top: 3px; opacity: 0.4; }
+  .warn .lbl { font-weight: 700; color: #d35400; }
+  .warn .txt { color: #555; }
+  .divider { border: none; border-top: 1px dashed #ddd; margin: 10px 0; max-width: 480px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>Emergency Drug Calculations</h2>
+    <div class="toggles"><div class="toggle off">IV</div><div class="toggle on">IM</div></div>
+  </div>
+  <div class="body">
+    <div class="tabs">
+      <div class="tab">Emergency</div>
+      <div class="tab">Reversals</div>
+      <div class="tab active">MH</div>
+    </div>
+    <div class="drug-row"><span class="dn">Dantrolene</span> <span class="dd">212.0 mg</span> <span class="iv-only">IV ONLY</span> <span class="db">(2.5 mg/kg)</span></div>
+    <div class="warn"><span>⚠️</span><span class="lbl">Sterile Water ONLY:</span><span class="txt">60 mL per 20 mg vial for reconstitution</span></div>
+    <hr class="divider">
+    <div class="drug-row"><span class="dn">Ryanodex</span> <span class="dd">212.0 mg</span> <span class="iv-only">IV ONLY</span> <span class="db">(2.5 mg/kg)</span></div>
+    <div class="warn"><span>⚠️</span><span class="lbl">Sterile Water ONLY:</span><span class="txt">5 mL per 250 mg vial for reconstitution</span></div>
+  </div>
+</div>
+</body>
+</html>

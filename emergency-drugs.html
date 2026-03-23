@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; padding: 20px; background: white; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .card {
+    width: 900px;
+    border: 2px solid #1a2744;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .header {
+    background: #1a2744;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h2 { margin: 0; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+  .route-toggles { display: flex; gap: 6px; }
+  .route-toggle {
+    border: 2px solid white;
+    color: white;
+    padding: 4px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    border-radius: 4px;
+    background: transparent;
+  }
+  .route-toggle.active { background: white; color: #1a2744; }
+  .body { padding: 16px 20px 20px; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .col { }
+  .col-header {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    color: white;
+  }
+  .col-header.emergency { background: #c0392b; }
+  .col-header.reversals { background: #d4740b; }
+  .col-header.mh { background: #8e44ad; }
+  .drug-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 3px;
+  }
+  .drug-row:nth-child(even) { background: #f4f6f9; }
+  .drug-name { font-weight: 600; color: #1a2744; }
+  .drug-dose {
+    display: flex; align-items: baseline; gap: 4px;
+    color: #666; font-size: 12px;
+  }
+  .dose-line {
+    width: 70px;
+    border-bottom: 1.5px solid #999;
+    display: inline-block;
+    margin: 0 2px;
+  }
+  .dose-unit { color: #888; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>Emergency Drug Calculations</h2>
+    <div class="route-toggles">
+      <div class="route-toggle active">IV</div>
+      <div class="route-toggle">IM</div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="columns">
+      <div class="col">
+        <div class="col-header emergency">Emergency</div>
+        <div class="drug-row">
+          <span class="drug-name">Succinylcholine</span>
+          <span class="drug-dose"><span class="dose-line"></span><span class="dose-unit">mg</span></span>
+        </div>
+        <div class="drug-row">
+          <span class="drug-name">Epinephrine (cardiac)</span>
+          <span class="drug-dose"><span class="dose-line"></span><span class="dose-unit">mcg</span></span>
+        </div>
+        <div class="drug-row">
+          <span class="drug-name">Dextrose 50%</span>
+          <span class="drug-dose"><span class="dose-line"></span><span class="dose-unit">mL</span></span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-header reversals">Reversals</div>
+        <div class="drug-row">
+          <span class="drug-name">Atropine</span>
+          <span class="drug-dose"><span class="dose-line"></span><span class="dose-unit">mg</span></span>
+        </div>
+        <div class="drug-row">
+          <span class="drug-name">Benadryl</span>
+          <span class="drug-dose"><span class="dose-line"></span><span class="dose-unit">mg</span></span>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-header mh">Malignant Hyperthermia</div>
+        <div class="drug-row">
+          <span class="drug-name">Epinephrine (broncho)</span>
+          <span class="drug-dose"><span class="dose-line"></span><span class="dose-unit">mcg</span></span>
+        </div>
+        <div class="drug-row">
+          <span class="drug-name">Rocuronium</span>
+          <span class="drug-dose"><span class="dose-line"></span><span class="dose-unit">mg</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

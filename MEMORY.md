@@ -17,6 +17,7 @@
 
 - **Matt (Slimvaio / slimvaio)** — Boss. Co-owner with Mike.
 - **Mike (TheGreatWall81 / thegreatwall81)** — Boss. Named the real Mr. Chase (his chihuahua).
+- **Yatzi (yatzio)** — Approved by Mike to get help from the crew on projects. Matt and Mike still call the shots.
 
 ## Writing Standards
 

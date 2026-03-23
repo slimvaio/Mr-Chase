@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anesthesia Record - Page 2 Redesign</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 20px; }
+  .page { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); overflow: hidden; }
+  
+  .header { background: linear-gradient(135deg, #1a2a4a 0%, #2d4a7a 100%); color: white; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; }
+  .header h1 { font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+  .header .logo { font-size: 14px; font-weight: 700; letter-spacing: 2px; opacity: 0.8; }
+
+  .section { padding: 18px 28px; border-bottom: 1px solid #e8ecf2; }
+  .section:last-child { border-bottom: none; }
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #1a2a4a; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid #3d6cb9; display: inline-block; }
+
+  /* Airway Section */
+  .airway-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .airway-group h4 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7a99; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .airway-group h4 .icon { font-size: 14px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn { background: #f0f3f9; border: 1.5px solid #d0d7e4; border-radius: 8px; padding: 8px 16px; font-size: 12px; font-weight: 600; color: #3a4f7a; text-align: center; cursor: pointer; transition: all 0.15s; min-width: 70px; }
+  .btn:hover { background: #e2e8f4; border-color: #3d6cb9; }
+  .btn.selected { background: #3d6cb9; color: white; border-color: #3d6cb9; }
+
+  /* Intubation / Extubation side by side */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  
+  .check-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4a5568; padding: 3px 0; }
+  .check-box { width: 15px; height: 15px; border: 1.5px solid #c8d0e0; border-radius: 3px; flex-shrink: 0; }
+  .check-box.checked { background: #3d6cb9; border-color: #3d6cb9; position: relative; }
+  .check-box.checked::after { content: '✓'; color: white; font-size: 10px; position: absolute; top: -1px; left: 2px; }
+
+  .sub-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #3d6cb9; margin: 12px 0 8px; }
+
+  /* Procedure Tags */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: #eef2ff; border: 1.5px solid #c7d2fe; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 500; color: #4338ca; }
+
+  /* Throat Pack indicator */
+  .throat-pack { display: flex; gap: 12px; align-items: center; }
+  .tp-step { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #4a5568; }
+  .tp-indicator { width: 16px; height: 16px; border-radius: 4px; border: 2px solid #e53935; }
+  .tp-indicator.filled { background: #e53935; }
+
+  /* Outcome / Discharge */
+  .outcome-card { background: #f8faff; border: 1.5px solid #d0d7e4; border-radius: 10px; padding: 14px 18px; }
+  
+  /* Discharge grid */
+  .discharge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+
+  /* Notes Section */
+  .notes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+
+  /* Signatures */
+  .sig-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .sig-field { border-bottom: 1.5px solid #d0d7e4; padding-bottom: 4px; }
+  .sig-field label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7a99; display: block; margin-bottom: 20px; }
+
+  /* Emergency */
+  .emergency { background: #fff5f5; border: 2px solid #e53935; border-radius: 10px; padding: 14px 18px; }
+  .emergency .section-title { color: #c62828; border-bottom-color: #e53935; }
+  .emergency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 16px; }
+  .emergency-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border-radius: 4px; }
+  .emergency-item:nth-child(odd) { background: rgba(229,57,53,0.05); }
+  .emergency-item .drug { font-size: 12px; font-weight: 600; color: #c62828; }
+  .emergency-item .dose { font-size: 12px; color: #5a6a88; font-weight: 500; background: white; border: 1px solid #e8e8e8; border-radius: 4px; padding: 2px 8px; min-width: 50px; text-align: center; }
+  .emergency-note { font-size: 10px; color: #e53935; margin-top: 8px; font-style: italic; }
+
+  /* Grade view inline */
+  .inline-field { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #4a5568; }
+  .inline-field .mini-input { width: 36px; height: 24px; border: 1.5px solid #d0d7e4; border-radius: 4px; text-align: center; }
+
+  /* Divider */
+  .divider { height: 1px; background: #e8ecf2; margin: 8px 0; }
+
+  .field label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7a99; display: block; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <h1>Anesthesia Record <span style="font-weight:400; font-size:14px; opacity:0.7;">- Airway & Procedure</span></h1>
+    <div class="logo">AZDA</div>
+  </div>
+
+  <!-- Airway -->
+  <div class="section">
+    <div class="section-title">Airway</div>
+    <div class="airway-grid">
+      <div class="airway-group">
+        <h4><span class="icon">🫁</span> Advanced Airway</h4>
+        <div class="btn-row">
+          <div class="btn">NETT</div>
+          <div class="btn">OETT</div>
+          <div class="btn">LMA</div>
+        </div>
+      </div>
+      <div class="airway-group">
+        <h4><span class="icon">➕</span> Airway Adjuncts</h4>
+        <div class="btn-row">
+          <div class="btn">NPA</div>
+          <div class="btn">OPA</div>
+          <div class="btn">Hood</div>
+          <div class="btn">NC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intubation / Extubation -->
+  <div class="section">
+    <div class="two-col">
+      <div>
+        <div class="section-title">Intubation</div>
+        <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px;">
+          <div class="check-item"><div class="check-box"></div> Pre-ox patient</div>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <div class="btn" style="min-width:auto; padding:6px 12px;">ET Attempts</div>
+          <div class="btn" style="min-width:auto; padding:6px 12px;">Mac</div>
+          <div class="btn" style="min-width:auto; padding:6px 12px;">Miller</div>
+          <div class="btn" style="min-width:auto; padding:6px 12px;">Magill's</div>
+        </div>
+        <div style="display:flex; gap: 12px; margin-bottom: 8px;">
+          <div class="inline-field">Grade <div class="mini-input"></div></div>
+          <div class="inline-field">View <div class="mini-input"></div></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:3px;">
+          <div class="check-item"><div class="check-box"></div> Bilateral breath sounds</div>
+          <div class="check-item"><div class="check-box"></div> CO₂</div>
+          <div class="check-item"><div class="check-box"></div> ↑ Cuff</div>
+          <div class="check-item"><div class="check-box"></div> Tube secured</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Extubation</div>
+        <div style="display:flex; gap:6px; margin-bottom:16px;">
+          <div class="btn">Deep</div>
+          <div class="btn">Awake</div>
+          <div class="btn">Suction</div>
+        </div>
+
+        <div class="sub-title">Outcome</div>
+        <div style="display:flex; gap:6px; margin-bottom:16px;">
+          <div class="btn" style="background:#e8f5e9; border-color:#a5d6a7; color:#2e7d32;">Uneventful</div>
+          <div class="btn" style="background:#fff3e0; border-color:#ffcc80; color:#e65100;">Eventful</div>
+        </div>
+
+        <div class="sub-title">Throat Pack</div>
+        <div class="throat-pack">
+          <div class="tp-step"><div class="tp-indicator"></div> Pack in</div>
+          <div class="tp-step"><div class="tp-indicator"></div> Moistened</div>
+          <div class="tp-step"><div class="tp-indicator"></div> Pack out</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Procedure -->
+  <div class="section">
+    <div class="section-title">Procedure</div>
+    <div class="tag-row">
+      <div class="tag">Complete Oral Rehab</div>
+      <div class="tag">Extractions</div>
+      <div class="tag">Perio Surgery</div>
+      <div class="tag">Local Anes</div>
+      <div class="tag">Endo</div>
+      <div class="tag">Implants</div>
+    </div>
+  </div>
+
+  <!-- Discharge -->
+  <div class="section">
+    <div class="section-title">Discharge Criteria</div>
+    <div class="outcome-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:11px; font-weight:600; color:#6b7a99;">All criteria must be met for discharge</span>
+        <div class="btn selected" style="padding:4px 12px; font-size:11px; min-width:auto;">✓ All</div>
+      </div>
+      <div class="discharge-grid">
+        <div class="check-item"><div class="check-box"></div> Awake, alert, oriented/baseline mental</div>
+        <div class="check-item"><div class="check-box"></div> SpO₂ ≥92% on room air</div>
+        <div class="check-item"><div class="check-box"></div> Airway patent without assistance</div>
+        <div class="check-item"><div class="check-box"></div> Respiration adequate rate/depth</div>
+        <div class="check-item"><div class="check-box"></div> BP & HR within 20% of baseline</div>
+        <div class="check-item"><div class="check-box"></div> Motor function at baseline</div>
+        <div class="check-item"><div class="check-box"></div> Pain, nausea controlled</div>
+        <div class="check-item"><div class="check-box"></div> Responsible adult escort present</div>
+        <div class="check-item"><div class="check-box"></div> Instructions given and understood</div>
+      </div>
+      <div style="margin-top:10px;">
+        <label style="font-size:10px; font-weight:600; text-transform:uppercase; color:#6b7a99;">D/C With</label>
+        <div style="border-bottom:1.5px solid #d0d7e4; min-height:24px; margin-top:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="section">
+    <div class="section-title">Notes</div>
+    <div class="notes-grid">
+      <div class="check-item"><div class="check-box"></div> Equipment checked</div>
+      <div class="check-item"><div class="check-box"></div> Patient examined</div>
+      <div class="check-item"><div class="check-box"></div> NPO verified</div>
+      <div class="check-item"><div class="check-box"></div> Oral/Written consent</div>
+      <div class="check-item"><div class="check-box"></div> All questions answered</div>
+      <div class="check-item"><div class="check-box"></div> Translator used</div>
+      <div class="check-item"><div class="check-box"></div> IM induction</div>
+      <div class="check-item"><div class="check-box"></div> IV induction</div>
+      <div class="check-item"><div class="check-box"></div> Mask induction</div>
+      <div class="check-item"><div class="check-box"></div> All monitors placed</div>
+      <div class="check-item"><div class="check-box"></div> IV started</div>
+      <div class="check-item"><div class="check-box"></div> Eyes taped & protected</div>
+      <div class="check-item"><div class="check-box"></div> All PPP</div>
+      <div class="check-item"><div class="check-box"></div> VSS</div>
+      <div class="check-item"><div class="check-box"></div> Oral pharynx suctioned</div>
+      <div class="check-item"><div class="check-box"></div> Patient in Supine</div>
+    </div>
+  </div>
+
+  <!-- Signatures -->
+  <div class="section">
+    <div class="section-title">Signatures</div>
+    <div class="sig-row">
+      <div class="sig-field"><label>Present Surgeon, DR.</label></div>
+      <div class="sig-field"><label>Assistant(s)</label></div>
+      <div class="sig-field"><label>Anesthesiologist</label></div>
+    </div>
+  </div>
+
+  <!-- Emergency Drug Calc -->
+  <div class="section">
+    <div class="emergency">
+      <div class="section-title">⚠ Emergency Drug Calculator</div>
+      <p class="emergency-note">Doses auto-calculated from patient weight</p>
+      <div class="emergency-grid" style="margin-top:8px;">
+        <div class="emergency-item"><span class="drug">Succinylcholine</span><span class="dose">--</span></div>
+        <div class="emergency-item"><span class="drug">Atropine</span><span class="dose">--</span></div>
+        <div class="emergency-item"><span class="drug">Flumazenil</span><span class="dose">--</span></div>
+        <div class="emergency-item"><span class="drug">Epi-broncho</span><span class="dose">--</span></div>
+        <div class="emergency-item"><span class="drug">Benadryl</span><span class="dose">--</span></div>
+        <div class="emergency-item"><span class="drug">Naloxone</span><span class="dose">--</span></div>
+        <div class="emergency-item"><span class="drug">Epi-cardiac</span><span class="dose">--</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

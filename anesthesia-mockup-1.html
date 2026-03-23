@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anesthesia Record - Redesign Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f0f2f5; color: #1a1a2e; padding: 20px; }
+  .page { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 20px rgba(0,0,0,0.08); overflow: hidden; }
+  
+  /* Header */
+  .header { background: linear-gradient(135deg, #1a2a4a 0%, #2d4a7a 100%); color: white; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; }
+  .header h1 { font-size: 22px; font-weight: 600; letter-spacing: 0.5px; }
+  .header .logo { font-size: 14px; font-weight: 700; letter-spacing: 2px; opacity: 0.8; }
+  
+  /* Time Bar */
+  .time-bar { display: grid; grid-template-columns: repeat(4, 1fr) 120px auto; gap: 8px; padding: 16px 28px; background: #f8f9fc; border-bottom: 1px solid #e2e6ef; align-items: end; }
+  .time-bar .field label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7a99; display: block; margin-bottom: 4px; }
+  .time-bar .field .value { background: #fff; border: 1.5px solid #d0d7e4; border-radius: 6px; padding: 8px 10px; font-size: 14px; font-weight: 500; color: #1a2a4a; min-height: 36px; }
+  .time-bar .field .value.auto { background: #e8f5e9; border-color: #81c784; color: #2e7d32; font-weight: 600; }
+  .date-display { text-align: right; font-size: 15px; font-weight: 600; color: #1a2a4a; padding-bottom: 8px; }
+
+  /* Sections */
+  .section { padding: 20px 28px; border-bottom: 1px solid #e8ecf2; }
+  .section:last-child { border-bottom: none; }
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #1a2a4a; margin-bottom: 14px; padding-bottom: 6px; border-bottom: 2px solid #3d6cb9; display: inline-block; }
+  
+  /* Patient Info Grid */
+  .patient-grid { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .patient-grid.row2 { grid-template-columns: 1.2fr 0.6fr 0.8fr 0.8fr 0.8fr 0.8fr 0.8fr; }
+  .field label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7a99; display: block; margin-bottom: 3px; }
+  .field .input { border-bottom: 1.5px solid #d0d7e4; padding: 6px 2px; font-size: 14px; color: #2c3e5a; min-height: 28px; }
+  .field .input.placeholder { color: #b0bac9; font-style: italic; }
+  
+  /* Pill Tags */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pill { display: flex; align-items: center; gap: 6px; background: #f0f3f9; border: 1.5px solid #d0d7e4; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 500; color: #3a4f7a; }
+  .pill .val { background: #fff; border: 1px solid #c8d0e0; border-radius: 10px; padding: 2px 10px; font-weight: 600; min-width: 28px; text-align: center; color: #6b7a99; }
+  
+  /* Pre-Op Vitals Card */
+  .vitals-card { background: #f8faff; border: 1.5px solid #d0d7e4; border-radius: 10px; padding: 16px 20px; }
+  .vitals-card .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .vitals-card .card-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #1a2a4a; }
+  .vitals-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .vital-item { text-align: center; }
+  .vital-item .vital-label { font-size: 10px; font-weight: 600; color: #6b7a99; text-transform: uppercase; margin-bottom: 4px; }
+  .vital-item .vital-value { font-size: 20px; font-weight: 700; color: #1a2a4a; }
+  .vital-item .vital-value.normal { color: #2e7d32; }
+  .vital-item .vital-unit { font-size: 10px; color: #8a95aa; }
+  .vital-item .vital-value.empty { color: #c8d0e0; font-size: 16px; }
+
+  /* Chart Area */
+  .chart-container { background: #fafbfd; border: 1.5px solid #d0d7e4; border-radius: 10px; overflow: hidden; }
+  .chart-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #e2e6ef; }
+  .chart-header h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #1a2a4a; }
+  .chart-legend { display: flex; gap: 14px; }
+  .chart-legend span { font-size: 11px; display: flex; align-items: center; gap: 4px; color: #5a6a88; }
+  .chart-legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .chart-legend .dot.sys { background: #e53935; }
+  .chart-legend .dot.dia { background: #1e88e5; }
+  .chart-legend .dot.hr { background: #43a047; }
+  .chart-legend .dot.resp { background: #ff9800; }
+  
+  .chart-body { position: relative; height: 200px; padding: 10px 16px; }
+  .chart-grid { position: absolute; inset: 10px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .chart-grid-line { border-bottom: 1px solid #e8ecf2; position: relative; }
+  .chart-grid-line::before { content: attr(data-val); position: absolute; left: -4px; top: -6px; font-size: 9px; color: #a0aabe; transform: translateX(-100%); }
+  .zone-normal { position: absolute; top: 40%; bottom: 25%; left: 16px; right: 16px; background: rgba(76, 175, 80, 0.06); border-top: 1px dashed rgba(76, 175, 80, 0.3); border-bottom: 1px dashed rgba(76, 175, 80, 0.3); }
+  .zone-label { position: absolute; right: 4px; top: 2px; font-size: 8px; color: rgba(76, 175, 80, 0.5); font-weight: 600; text-transform: uppercase; }
+
+  .time-columns { position: absolute; inset: 0 16px; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .time-col { border-right: 1px solid #f0f2f5; }
+  .time-col:last-child { border-right: none; }
+  .time-labels { display: grid; grid-template-columns: repeat(12, 1fr); padding: 4px 16px 8px; }
+  .time-labels span { font-size: 8px; color: #a0aabe; text-align: center; }
+
+  /* Side Panel */
+  .chart-with-sidebar { display: grid; grid-template-columns: 160px 1fr; gap: 12px; }
+  .sidebar-panel { display: flex; flex-direction: column; gap: 10px; }
+  .sidebar-card { background: #f8f9fc; border: 1.5px solid #e2e6ef; border-radius: 8px; padding: 10px 12px; }
+  .sidebar-card h4 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #3d6cb9; margin-bottom: 8px; }
+  
+  /* Checkbox styled */
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .check-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #4a5568; }
+  .check-box { width: 14px; height: 14px; border: 1.5px solid #c8d0e0; border-radius: 3px; flex-shrink: 0; }
+  .check-box.checked { background: #3d6cb9; border-color: #3d6cb9; position: relative; }
+  .check-box.checked::after { content: '✓'; color: white; font-size: 10px; position: absolute; top: -1px; left: 2px; }
+
+  /* Monitors as chips */
+  .monitor-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { background: #e8ecf4; border-radius: 4px; padding: 3px 8px; font-size: 10px; font-weight: 500; color: #3a4f7a; }
+  .chip.active { background: #3d6cb9; color: white; }
+
+  /* IV Access */
+  .iv-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .iv-btn { background: #f0f3f9; border: 1.5px solid #d0d7e4; border-radius: 6px; padding: 5px; text-align: center; font-size: 11px; font-weight: 500; color: #3a4f7a; }
+
+  /* Medications Table */
+  .med-table { width: 100%; border-collapse: collapse; }
+  .med-table th { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7a99; text-align: left; padding: 6px 8px; border-bottom: 2px solid #e2e6ef; }
+  .med-table td { padding: 7px 8px; border-bottom: 1px solid #f0f2f5; font-size: 12px; color: #2c3e5a; }
+  .med-table tr:nth-child(even) { background: #fafbfd; }
+  .med-table .time-cell { color: #6b7a99; font-size: 11px; }
+
+  /* Vitals top row */
+  .vitals-top { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
+  .vitals-top .vt-item { background: #f8f9fc; border: 1.5px solid #e2e6ef; border-radius: 8px; padding: 8px; text-align: center; }
+  .vitals-top .vt-label { font-size: 9px; font-weight: 600; text-transform: uppercase; color: #6b7a99; }
+  .vitals-top .vt-value { font-size: 13px; font-weight: 600; color: #1a2a4a; margin-top: 2px; }
+
+  /* Emergency section */
+  .emergency { background: #fff5f5; border: 2px solid #e53935; border-radius: 10px; padding: 14px 18px; }
+  .emergency .section-title { color: #c62828; border-bottom-color: #e53935; }
+  .emergency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .emergency-item { display: flex; justify-content: space-between; font-size: 12px; }
+  .emergency-item .drug { font-weight: 600; color: #c62828; }
+  .emergency-item .dose { color: #5a6a88; font-weight: 500; }
+  .emergency-note { font-size: 10px; color: #e53935; margin-top: 8px; font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Header -->
+  <div class="header">
+    <h1>Anesthesia Record</h1>
+    <div class="logo">AZDA</div>
+  </div>
+
+  <!-- Time Bar -->
+  <div class="time-bar">
+    <div class="field"><label>Anes Start</label><div class="value">06:00</div></div>
+    <div class="field"><label>Surg Start</label><div class="value" style="color:#b0bac9">--:--</div></div>
+    <div class="field"><label>Surg Stop</label><div class="value" style="color:#b0bac9">--:--</div></div>
+    <div class="field"><label>Anes Stop</label><div class="value" style="color:#b0bac9">--:--</div></div>
+    <div class="field"><label>Total (min)</label><div class="value auto">Auto</div></div>
+    <div class="date-display">Feb 22, 2026</div>
+  </div>
+
+  <!-- Patient Info -->
+  <div class="section">
+    <div class="section-title">Patient Information</div>
+    <div class="patient-grid">
+      <div class="field"><label>Patient Name</label><div class="input placeholder">Last, First</div></div>
+      <div class="field"><label>Plan</label><div class="input"></div></div>
+      <div class="field"><label>ID#</label><div class="input"></div></div>
+      <div class="field"><label>Auth#</label><div class="input"></div></div>
+    </div>
+    <div class="patient-grid row2">
+      <div class="field"><label>DOB</label><div class="input placeholder">MM/DD/YYYY</div></div>
+      <div class="field"><label>Sex</label><div class="input"></div></div>
+      <div class="field"><label>Age</label><div class="input"></div></div>
+      <div class="field"><label>Wt (lbs)</label><div class="input"></div></div>
+      <div class="field"><label>Wt (kg)</label><div class="input" style="color:#2e7d32; font-style:italic; font-size:12px;">Auto</div></div>
+      <div class="field"><label>Ht (ft/in)</label><div class="input"></div></div>
+      <div class="field"><label>BMI</label><div class="input" style="color:#2e7d32; font-style:italic; font-size:12px;">Auto</div></div>
+    </div>
+
+    <div class="pills">
+      <div class="pill">MAMP <span class="val">--</span></div>
+      <div class="pill">Brod <span class="val">--</span></div>
+      <div class="pill">Heart <span class="val">--</span></div>
+      <div class="pill">Preg <span class="val">--</span></div>
+      <div class="pill">ASA <span class="val">--</span></div>
+      <div class="pill">OSA <span class="val">--</span></div>
+      <div class="pill">Lungs <span class="val">--</span></div>
+      <div class="pill">URI <span class="val">--</span></div>
+      <div class="pill">Anes Hx <span class="val" style="min-width:60px;">--</span></div>
+    </div>
+    <div style="display:flex; gap:16px; margin-top:10px;">
+      <div class="pill" style="background:#e8f5e9; border-color:#a5d6a7;">Sol > <span class="val">__</span> h</div>
+      <div class="pill" style="background:#e8f5e9; border-color:#a5d6a7;">Clr > <span class="val">__</span> h</div>
+    </div>
+  </div>
+
+  <!-- Pre-Op Vitals -->
+  <div class="section">
+    <div class="section-title">Pre-Op Vitals</div>
+    <div class="vitals-card">
+      <div class="vitals-row">
+        <div class="vital-item">
+          <div class="vital-label">Blood Pressure</div>
+          <div class="vital-value normal">100/50</div>
+        </div>
+        <div class="vital-item">
+          <div class="vital-label">Heart Rate</div>
+          <div class="vital-value empty">---</div>
+        </div>
+        <div class="vital-item">
+          <div class="vital-label">SpO₂</div>
+          <div class="vital-value empty">---</div>
+          <div class="vital-unit">%</div>
+        </div>
+        <div class="vital-item">
+          <div class="vital-label">Resp Rate</div>
+          <div class="vital-value empty">---</div>
+        </div>
+        <div class="vital-item">
+          <div class="vital-label">Temp</div>
+          <div class="vital-value empty">---</div>
+          <div class="vital-unit">°C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical History -->
+  <div class="section">
+    <div class="section-title">Medical History</div>
+    <div style="margin-bottom: 10px;">
+      <label style="font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; color:#6b7a99;">Medical Highlights</label>
+      <div style="border: 1.5px solid #d0d7e4; border-radius:8px; min-height:40px; padding:8px; margin-top:4px;"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+      <div class="field"><label>Hospital/ER Visits</label><div class="input">--</div></div>
+      <div class="field"><label>Surgeries</label><div class="input">--</div></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div class="field"><label>Medications</label><div class="input"></div></div>
+      <div class="field" style="position:relative;"><label>Allergies</label><div class="input"></div><span style="position:absolute; right:0; top:0; font-size:10px; background:#e8f5e9; border-radius:4px; padding:2px 6px; color:#2e7d32; font-weight:600;">☐ NKDA</span></div>
+    </div>
+  </div>
+
+  <!-- IM Induction -->
+  <div class="section" style="background: #f8faff;">
+    <div class="section-title">IM Induction</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <div style="display:flex; gap:6px;">
+        <span style="font-size:10px; font-weight:600; color:#6b7a99;">IM SITE:</span>
+        <span class="chip">Delt</span>
+        <span class="chip">Thigh</span>
+        <span class="chip">Calf</span>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px;">
+      <div class="field"><label>Ketamine mg</label><div class="input"></div></div>
+      <div class="field"><label>Midazolam mg</label><div class="input"></div></div>
+      <div class="field"><label>Atropine mg</label><div class="input"></div></div>
+      <div class="field"><label>Demerol mg</label><div class="input"></div></div>
+      <div class="field"><label>Fentanyl mcg</label><div class="input"></div></div>
+    </div>
+  </div>
+
+  <!-- Vitals & Medications Chart -->
+  <div class="section">
+    <div class="section-title">Vitals & Medications</div>
+    <div class="chart-with-sidebar">
+      <div class="sidebar-panel">
+        <div class="sidebar-card">
+          <h4>Anesthesia Type</h4>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div class="check-item"><div class="check-box checked"></div> GA / Deep Sedation</div>
+            <div class="check-item"><div class="check-box"></div> Moderate Sedation</div>
+            <div class="check-item"><div class="check-box"></div> MAC</div>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h4>Monitors</h4>
+          <div class="monitor-chips">
+            <span class="chip active">All</span>
+            <span class="chip">Precordial</span>
+            <span class="chip">SpO₂</span>
+            <span class="chip">NIBP</span>
+            <span class="chip">ECG</span>
+            <span class="chip">Resp</span>
+            <span class="chip">Temp</span>
+            <span class="chip">ETCO₂</span>
+          </div>
+        </div>
+        <div class="sidebar-card">
+          <h4>IV Access</h4>
+          <div class="iv-buttons">
+            <div class="iv-btn">Hand</div>
+            <div class="iv-btn">Arm</div>
+            <div class="iv-btn">ACF</div>
+            <div class="iv-btn">Foot</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <!-- Vitals Readings -->
+        <div class="vitals-top">
+          <div class="vt-item"><div class="vt-label">SpO₂</div><div class="vt-value">--%</div></div>
+          <div class="vt-item"><div class="vt-label">ECG</div><div class="vt-value">--</div></div>
+          <div class="vt-item"><div class="vt-label">Resp/min</div><div class="vt-value">--</div></div>
+          <div class="vt-item"><div class="vt-label">ETCO₂</div><div class="vt-value">--</div></div>
+          <div class="vt-item"><div class="vt-label">Temp °C</div><div class="vt-value">--</div></div>
+        </div>
+        <!-- Chart -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h3>Vital Signs Chart</h3>
+            <div class="chart-legend">
+              <span><span class="dot sys"></span>Systolic</span>
+              <span><span class="dot dia"></span>Diastolic</span>
+              <span><span class="dot hr"></span>HR</span>
+              <span><span class="dot resp"></span>Resp</span>
+            </div>
+          </div>
+          <div class="chart-body">
+            <div class="zone-normal"><span class="zone-label">Normal Range</span></div>
+            <div class="chart-grid">
+              <div class="chart-grid-line" data-val="200"></div>
+              <div class="chart-grid-line" data-val="150"></div>
+              <div class="chart-grid-line" data-val="100"></div>
+              <div class="chart-grid-line" data-val="50"></div>
+              <div class="chart-grid-line" data-val="0"></div>
+            </div>
+            <div class="time-columns">
+              <div class="time-col"></div><div class="time-col"></div><div class="time-col"></div>
+              <div class="time-col"></div><div class="time-col"></div><div class="time-col"></div>
+              <div class="time-col"></div><div class="time-col"></div><div class="time-col"></div>
+              <div class="time-col"></div><div class="time-col"></div><div class="time-col"></div>
+            </div>
+          </div>
+          <div class="time-labels">
+            <span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
+            <span>35</span><span>40</span><span>45</span><span>50</span><span>55</span><span>60</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medications Table -->
+  <div class="section">
+    <div class="section-title">Medications Administered</div>
+    <table class="med-table">
+      <thead>
+        <tr>
+          <th>Medication</th>
+          <th>Dose</th>
+          <th style="width:70px;">Time</th>
+          <th style="width:70px;">Time</th>
+          <th style="width:70px;">Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Remi mcg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Clonidine mcg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Fentanyl mcg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Dilaudid mg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Demerol mg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Midaz mg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Decadron mg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Zofran mg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+        <tr><td>Epi mcg</td><td></td><td class="time-cell"></td><td class="time-cell"></td><td class="time-cell"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Emergency Drug Calc -->
+  <div class="section">
+    <div class="emergency">
+      <div class="section-title">⚠ Emergency Drug Calculator</div>
+      <p class="emergency-note">Auto-calculated from patient weight (enter weight above)</p>
+      <div class="emergency-grid" style="margin-top:8px;">
+        <div class="emergency-item"><span class="drug">Succinylcholine</span><span class="dose">-- mg</span></div>
+        <div class="emergency-item"><span class="drug">Atropine</span><span class="dose">-- mg</span></div>
+        <div class="emergency-item"><span class="drug">Flumazenil</span><span class="dose">-- mg</span></div>
+        <div class="emergency-item"><span class="drug">Epi-broncho</span><span class="dose">-- mg</span></div>
+        <div class="emergency-item"><span class="drug">Benadryl</span><span class="dose">-- mg</span></div>
+        <div class="emergency-item"><span class="drug">Naloxone</span><span class="dose">-- mg</span></div>
+        <div class="emergency-item"><span class="drug">Epi-cardiac</span><span class="dose">-- mg</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; padding: 20px; background: white; font-family: 'Helvetica Neue', Arial, sans-serif; }
+  .card { width: 900px; border: 3px solid #7b2d8e; border-radius: 8px; overflow: hidden; }
+  .header { background: #7b2d8e; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .header h2 { margin: 0; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+  .rt { padding: 4px 14px; font-weight: 700; font-size: 13px; border-radius: 4px; border: 2px solid white; display: inline-block; }
+  .rt.active { background: white; color: #7b2d8e; }
+  .rt.off { background: transparent; color: white; }
+  .route-toggles { display: flex; gap: 6px; }
+  .body { padding: 16px 20px 20px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 16px; justify-content: center; }
+  .tab { padding: 8px 28px; border-radius: 6px; font-weight: 700; font-size: 14px; }
+  .tab.active { background: #7b2d8e; color: white; }
+  .tab.inactive { background: #e0e0e0; color: #aaa; border: 1px solid #ccc; }
+  .drugs { display: flex; flex-direction: column; gap: 4px; max-width: 700px; }
+  .drug-row { display: flex; align-items: baseline; padding: 7px 12px; border-radius: 4px; background: #f5eef7; }
+  .drug-name { font-weight: 600; color: #1a2744; font-size: 14px; margin-right: 6px; }
+  .drug-dose { font-weight: 800; color: #7b2d8e; font-size: 14px; margin-right: 6px; }
+  .drug-route { font-weight: 700; color: #1a2744; font-size: 13px; }
+  .drug-row.in-route { background: #eee8f3; border-left: 3px solid #7b2d8e; margin-left: 16px; font-size: 12px; padding: 5px 10px; }
+  .in-label { font-weight: 700; color: #7b2d8e; font-size: 12px; }
+  .drug-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 20px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>Emergency Drug Calculations</h2>
+    <div class="route-toggles"><div class="rt active">IV</div><div class="rt off">IM</div></div>
+  </div>
+  <div class="body">
+    <div class="tabs">
+      <div class="tab inactive">Emergency</div>
+      <div class="tab active">Reversals</div>
+      <div class="tab inactive">MH</div>
+    </div>
+    <div class="drug-grid">
+      <div class="drug-row"><span class="drug-name">Flumazenil</span><span class="drug-dose">0.20 mg</span><span class="drug-route">IV</span></div>
+      <div class="drug-row"><span class="drug-name">Naloxone</span><span class="drug-dose">0.40 mg</span><span class="drug-route">IV</span></div>
+      <div class="drug-row"><span class="drug-name">Sugammadex</span><span class="drug-dose">339.2 mg</span><span class="drug-route">IV</span></div>
+    </div>
+    <div style="margin-top:4px;">
+      <div class="drug-row in-route" style="max-width:320px;"><span>👃</span><span class="drug-name" style="margin-left:4px">Naloxone IN</span><span class="drug-dose">4.0 mg</span><span class="in-label">Intranasal</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

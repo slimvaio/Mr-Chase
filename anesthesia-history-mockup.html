@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', Arial, sans-serif; background: #f0f2f5; padding: 40px; display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+
+  .phone-frame {
+    width: 380px;
+    background: white;
+    border-radius: 20px;
+    padding: 24px 20px 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a2744;
+  }
+
+  .done-btn {
+    background: #1a2744;
+    color: white;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .section-divider {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin: 16px 0 8px;
+    padding-left: 4px;
+  }
+
+  .option-btn {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #d1d5db;
+    border-radius: 10px;
+    background: white;
+    color: #1a2744;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    margin-bottom: 8px;
+    transition: all 0.15s;
+  }
+
+  .option-btn.selected {
+    border-color: #1a2744;
+    background: #1a2744;
+    color: white;
+    font-weight: 600;
+  }
+
+  .option-btn.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .option-btn.mh-personal.selected {
+    border-color: #dc2626;
+    background: #dc2626;
+    color: white;
+  }
+
+  .option-btn.mh-family.selected {
+    border-color: #f97316;
+    background: #f97316;
+    color: white;
+  }
+
+  .option-btn.other {
+    border-style: dashed;
+    border-color: #9ca3af;
+    color: #6b7280;
+  }
+
+  .state-label {
+    display: inline-block;
+    background: #1a2744;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .checkmark::before {
+    content: "✓ ";
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<!-- STATE 1: No prior anesthesia selected -->
+<div>
+  <div class="state-label">STATE 1 — NO PRIOR ANESTHESIA</div>
+  <div class="phone-frame">
+    <div class="header">
+      <h2>Anesthesia History</h2>
+      <button class="done-btn">Done</button>
+    </div>
+
+    <div class="option-btn selected checkmark">No prior anesthesia</div>
+    <div class="option-btn disabled">Prior anesthesia, no complications</div>
+
+    <div class="section-divider">Complications</div>
+    <div class="option-btn disabled">Nausea / vomiting</div>
+    <div class="option-btn disabled">Breathing problems</div>
+    <div class="option-btn disabled">Difficult airway</div>
+    <div class="option-btn disabled">Slow waking</div>
+    <div class="option-btn disabled">Agitation</div>
+    <div class="option-btn disabled">Allergic reaction</div>
+
+    <div class="section-divider">Malignant Hyperthermia</div>
+    <div class="option-btn">MH (personal)</div>
+    <div class="option-btn">Family history of MH</div>
+
+    <div class="section-divider">&nbsp;</div>
+    <div class="option-btn">Unknown</div>
+    <div class="option-btn other">Other ✏️</div>
+  </div>
+</div>
+
+<!-- STATE 2: Prior anesthesia with complications selected -->
+<div>
+  <div class="state-label">STATE 2 — COMPLICATIONS REPORTED</div>
+  <div class="phone-frame">
+    <div class="header">
+      <h2>Anesthesia History</h2>
+      <button class="done-btn">Done</button>
+    </div>
+
+    <div class="option-btn disabled">No prior anesthesia</div>
+    <div class="option-btn disabled">Prior anesthesia, no complications</div>
+
+    <div class="section-divider">Complications</div>
+    <div class="option-btn selected checkmark">Nausea / vomiting</div>
+    <div class="option-btn">Breathing problems</div>
+    <div class="option-btn selected checkmark">Difficult airway</div>
+    <div class="option-btn">Slow waking</div>
+    <div class="option-btn">Agitation</div>
+    <div class="option-btn">Allergic reaction</div>
+
+    <div class="section-divider">Malignant Hyperthermia</div>
+    <div class="option-btn">MH (personal)</div>
+    <div class="option-btn mh-family selected checkmark">Family history of MH</div>
+
+    <div class="section-divider">&nbsp;</div>
+    <div class="option-btn">Unknown</div>
+    <div class="option-btn other">Other ✏️</div>
+  </div>
+</div>
+
+<!-- STATE 3: No complications -->
+<div>
+  <div class="state-label">STATE 3 — PRIOR, NO COMPLICATIONS</div>
+  <div class="phone-frame">
+    <div class="header">
+      <h2>Anesthesia History</h2>
+      <button class="done-btn">Done</button>
+    </div>
+
+    <div class="option-btn disabled">No prior anesthesia</div>
+    <div class="option-btn selected checkmark">Prior anesthesia, no complications</div>
+
+    <div class="section-divider">Complications</div>
+    <div class="option-btn disabled">Nausea / vomiting</div>
+    <div class="option-btn disabled">Breathing problems</div>
+    <div class="option-btn disabled">Difficult airway</div>
+    <div class="option-btn disabled">Slow waking</div>
+    <div class="option-btn disabled">Agitation</div>
+    <div class="option-btn disabled">Allergic reaction</div>
+
+    <div class="section-divider">Malignant Hyperthermia</div>
+    <div class="option-btn">MH (personal)</div>
+    <div class="option-btn">Family history of MH</div>
+
+    <div class="section-divider">&nbsp;</div>
+    <div class="option-btn">Unknown</div>
+    <div class="option-btn other">Other ✏️</div>
+  </div>
+</div>
+
+</body>
+</html>

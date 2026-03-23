@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', Arial, sans-serif; background: #f0f2f5; padding: 40px; display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+
+  .phone-frame {
+    width: 380px;
+    background: white;
+    border-radius: 20px;
+    padding: 24px 20px 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .header h2 { font-size: 18px; font-weight: 700; color: #1a2744; }
+
+  .done-btn {
+    background: #1a2744; color: white; border: none;
+    padding: 6px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+
+  .section-divider {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #9ca3af; margin: 16px 0 8px; padding-left: 4px;
+  }
+
+  .option-btn {
+    width: 100%; padding: 14px 16px; border: 2px solid #d1d5db; border-radius: 10px;
+    background: white; color: #1a2744; font-size: 15px; font-weight: 500;
+    cursor: pointer; text-align: center; margin-bottom: 8px;
+  }
+  .option-btn.selected { border-color: #1a2744; background: #1a2744; color: white; font-weight: 600; }
+
+  .sub-section {
+    background: #f8f9fb; border-radius: 12px; padding: 14px 12px 8px;
+    margin-bottom: 8px; border: 1px solid #e5e7eb;
+  }
+
+  .sub-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; color: #6b7280; margin-bottom: 8px; padding-left: 2px;
+  }
+
+  /* VERTICAL pill layout */
+  .pill-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .pill {
+    padding: 10px 14px; border: 2px solid #d1d5db; border-radius: 8px;
+    background: white; color: #1a2744; font-size: 13px; font-weight: 500;
+    cursor: pointer; text-align: center;
+  }
+  .pill.selected { border-color: #1a2744; background: #1a2744; color: white; font-weight: 600; }
+  .pill.green.selected { border-color: #16a34a; background: #16a34a; color: white; }
+  .pill.yellow.selected { border-color: #f59e0b; background: #f59e0b; color: white; }
+  .pill.red.selected { border-color: #dc2626; background: #dc2626; color: white; }
+
+  .state-label {
+    display: inline-block; background: #1a2744; color: white;
+    font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 12px;
+  }
+
+  .checkmark::before { content: "✓ "; font-weight: 800; }
+  .lung-items .option-btn { font-size: 14px; padding: 12px 14px; }
+</style>
+</head>
+<body>
+
+<!-- STATE 1: Asthma not selected -->
+<div>
+  <div class="state-label">LUNGS — ASTHMA NOT SELECTED</div>
+  <div class="phone-frame">
+    <div class="header">
+      <h2>Lungs</h2>
+      <button class="done-btn">Done</button>
+    </div>
+    <div class="lung-items">
+      <div class="option-btn">Clear to Auscultation Bilaterally (CTAB)</div>
+      <div class="option-btn">Asthma</div>
+      <div class="option-btn">Wheezing</div>
+      <div class="option-btn">Rhonchi</div>
+      <div class="option-btn">Crackles</div>
+      <div class="option-btn">Diminished</div>
+      <div class="option-btn">Stridor</div>
+      <div class="option-btn">Not assessed</div>
+      <div class="option-btn" style="border-style:dashed;border-color:#9ca3af;color:#6b7280;">Other ✏️</div>
+      <div class="option-btn" style="border:none;color:#9ca3af;font-size:13px;">Clear All</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATE 2: Asthma selected, expanded -->
+<div>
+  <div class="state-label">LUNGS — ASTHMA SELECTED (EXPANDED)</div>
+  <div class="phone-frame">
+    <div class="header">
+      <h2>Lungs</h2>
+      <button class="done-btn">Done</button>
+    </div>
+    <div class="lung-items">
+      <div class="option-btn">Clear to Auscultation Bilaterally (CTAB)</div>
+      <div class="option-btn selected checkmark">Asthma</div>
+
+      <div class="sub-section">
+        <div class="sub-label">Severity</div>
+        <div class="pill-col">
+          <div class="pill">Mild Intermittent</div>
+          <div class="pill selected">Mild Persistent</div>
+          <div class="pill">Moderate Persistent</div>
+          <div class="pill">Severe Persistent</div>
+          <div class="pill">Exercise-induced</div>
+          <div class="pill">Unknown</div>
+        </div>
+
+        <div class="sub-label">Control</div>
+        <div class="pill-col">
+          <div class="pill green selected">Well-controlled</div>
+          <div class="pill yellow">Partially controlled</div>
+          <div class="pill red">Uncontrolled</div>
+        </div>
+
+        <div class="sub-label">Rescue Inhaler</div>
+        <div class="pill-col">
+          <div class="pill">Yes</div>
+          <div class="pill selected">No</div>
+        </div>
+      </div>
+
+      <div class="option-btn">Wheezing</div>
+      <div class="option-btn">Rhonchi</div>
+      <div class="option-btn">Crackles</div>
+      <div class="option-btn">Diminished</div>
+      <div class="option-btn">Stridor</div>
+      <div class="option-btn">Not assessed</div>
+      <div class="option-btn" style="border-style:dashed;border-color:#9ca3af;color:#6b7280;">Other ✏️</div>
+      <div class="option-btn" style="border:none;color:#9ca3af;font-size:13px;">Clear All</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATE 3: Asthma + Wheezing, details filled -->
+<div>
+  <div class="state-label">LUNGS — ASTHMA + WHEEZING + DETAILS</div>
+  <div class="phone-frame">
+    <div class="header">
+      <h2>Lungs</h2>
+      <button class="done-btn">Done</button>
+    </div>
+    <div class="lung-items">
+      <div class="option-btn">Clear to Auscultation Bilaterally (CTAB)</div>
+      <div class="option-btn selected checkmark">Asthma</div>
+
+      <div class="sub-section">
+        <div class="sub-label">Severity</div>
+        <div class="pill-col">
+          <div class="pill">Mild Intermittent</div>
+          <div class="pill">Mild Persistent</div>
+          <div class="pill selected">Moderate Persistent</div>
+          <div class="pill">Severe Persistent</div>
+          <div class="pill">Exercise-induced</div>
+          <div class="pill">Unknown</div>
+        </div>
+
+        <div class="sub-label">Control</div>
+        <div class="pill-col">
+          <div class="pill green">Well-controlled</div>
+          <div class="pill yellow selected">Partially controlled</div>
+          <div class="pill red">Uncontrolled</div>
+        </div>
+
+        <div class="sub-label">Rescue Inhaler</div>
+        <div class="pill-col">
+          <div class="pill selected">Yes</div>
+          <div class="pill">No</div>
+        </div>
+      </div>
+
+      <div class="option-btn selected checkmark">Wheezing</div>
+      <div class="option-btn">Rhonchi</div>
+      <div class="option-btn">Crackles</div>
+      <div class="option-btn">Diminished</div>
+      <div class="option-btn">Stridor</div>
+      <div class="option-btn">Not assessed</div>
+      <div class="option-btn" style="border-style:dashed;border-color:#9ca3af;color:#6b7280;">Other ✏️</div>
+      <div class="option-btn" style="border:none;color:#9ca3af;font-size:13px;">Clear All</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

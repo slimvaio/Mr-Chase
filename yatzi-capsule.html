@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f5f0eb; font-family: 'Georgia', serif; color: #2a2a2a; padding: 40px 20px; }
+.container { max-width: 700px; margin: 0 auto; }
+h1 { text-align: center; font-size: 26px; margin-bottom: 4px; color: #3C1518; }
+.subtitle { text-align: center; font-size: 14px; color: #888; margin-bottom: 30px; }
+.section { margin-bottom: 28px; }
+.section-title { font-size: 18px; color: #722F37; border-bottom: 2px solid #D4A574; padding-bottom: 6px; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.item { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: flex; align-items: center; gap: 14px; }
+.swatch { width: 50px; height: 50px; border-radius: 8px; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.item-info { flex: 1; }
+.item-name { font-weight: bold; font-size: 14px; }
+.item-note { font-size: 12px; color: #777; margin-top: 2px; }
+.mix-section { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); margin-top: 20px; }
+.mix-title { font-size: 16px; font-weight: bold; color: #3C1518; margin-bottom: 12px; }
+.outfit { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+.dot { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.plus { color: #aaa; font-size: 16px; }
+.outfit-label { font-size: 12px; color: #999; margin-left: 6px; }
+.stats { text-align: center; margin-top: 24px; font-size: 13px; color: #999; }
+.stats strong { color: #722F37; font-size: 22px; }
+.footer { text-align: center; margin-top: 20px; font-size: 11px; color: #bbb; }
+.tip { background: #722F37; color: #fff; border-radius: 10px; padding: 14px 18px; margin-top: 20px; font-size: 13px; line-height: 1.5; }
+.tip strong { color: #D4A574; }
+</style></head><body>
+<div class="container">
+<h1>🍂 Yatzi's Capsule Wardrobe</h1>
+<p class="subtitle">Deep Autumn · Inverted Triangle · 25 Pieces, Endless Outfits</p>
+
+<div class="section">
+<div class="section-title">👚 Tops (8 pieces)</div>
+<div class="grid">
+<div class="item"><div class="swatch" style="background:#722F37"></div><div class="item-info"><div class="item-name">Wrap Top</div><div class="item-note">Burgundy · V-neck wrap</div></div></div>
+<div class="item"><div class="swatch" style="background:#F5E6CA"></div><div class="item-info"><div class="item-name">Knit Tee</div><div class="item-note">Cream · Scoop neck</div></div></div>
+<div class="item"><div class="swatch" style="background:#2F5D50"></div><div class="item-info"><div class="item-name">Blouse</div><div class="item-note">Deep Teal · V-neck</div></div></div>
+<div class="item"><div class="swatch" style="background:#C35831"></div><div class="item-info"><div class="item-name">Knit Sweater</div><div class="item-note">Terracotta · Relaxed fit</div></div></div>
+<div class="item"><div class="swatch" style="background:#1B3A4B"></div><div class="item-info"><div class="item-name">Button-Down</div><div class="item-note">Warm Navy · Tucked in</div></div></div>
+<div class="item"><div class="swatch" style="background:#D4842A"></div><div class="item-info"><div class="item-name">Camisole</div><div class="item-note">Amber · Layer piece</div></div></div>
+<div class="item"><div class="swatch" style="background:#3C1518"></div><div class="item-info"><div class="item-name">Bodysuit</div><div class="item-note">Chocolate · Scoop neck</div></div></div>
+<div class="item"><div class="swatch" style="background:#556B2F"></div><div class="item-info"><div class="item-name">Henley</div><div class="item-note">Olive · Casual</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="section-title">👖 Bottoms (5 pieces)</div>
+<div class="grid">
+<div class="item"><div class="swatch" style="background:#2a2a2a"></div><div class="item-info"><div class="item-name">Wide-Leg Jeans</div><div class="item-note">Black · High waist, flared</div></div></div>
+<div class="item"><div class="swatch" style="background:#556B2F"></div><div class="item-info"><div class="item-name">A-Line Midi Skirt</div><div class="item-note">Olive · Flowy, adds volume</div></div></div>
+<div class="item"><div class="swatch" style="background:#D4A574"></div><div class="item-info"><div class="item-name">Wide-Leg Trousers</div><div class="item-note">Warm Tan · Work-ready</div></div></div>
+<div class="item"><div class="swatch" style="background:#1B3A4B"></div><div class="item-info"><div class="item-name">Flared Pants</div><div class="item-note">Warm Navy · Dressy</div></div></div>
+<div class="item"><div class="swatch" style="background:#722F37"></div><div class="item-info"><div class="item-name">Pleated Skirt</div><div class="item-note">Burgundy · Midi length</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="section-title">👗 Dresses (3 pieces)</div>
+<div class="grid">
+<div class="item"><div class="swatch" style="background:#722F37"></div><div class="item-info"><div class="item-name">Wrap Dress</div><div class="item-note">Burgundy · V-neck, midi</div></div></div>
+<div class="item"><div class="swatch" style="background:#2F5D50"></div><div class="item-info"><div class="item-name">Fit & Flare Dress</div><div class="item-note">Deep Teal · Knee length</div></div></div>
+<div class="item"><div class="swatch" style="background:#F5E6CA"></div><div class="item-info"><div class="item-name">Slip Dress</div><div class="item-note">Cream · Layer or solo</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="section-title">🧥 Layers (4 pieces)</div>
+<div class="grid">
+<div class="item"><div class="swatch" style="background:#3C1518"></div><div class="item-info"><div class="item-name">Leather Jacket</div><div class="item-note">Chocolate · Moto style</div></div></div>
+<div class="item"><div class="swatch" style="background:#D4A574"></div><div class="item-info"><div class="item-name">Long Cardigan</div><div class="item-note">Warm Tan · Waterfall</div></div></div>
+<div class="item"><div class="swatch" style="background:#C35831"></div><div class="item-info"><div class="item-name">Blazer</div><div class="item-note">Terracotta · Soft shoulders</div></div></div>
+<div class="item"><div class="swatch" style="background:#556B2F"></div><div class="item-info"><div class="item-name">Utility Jacket</div><div class="item-note">Olive · Relaxed fit</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="section-title">👟 Shoes & Accessories (5 pieces)</div>
+<div class="grid">
+<div class="item"><div class="swatch" style="background:#D4A574"></div><div class="item-info"><div class="item-name">Ankle Boots</div><div class="item-note">Warm Tan · Suede</div></div></div>
+<div class="item"><div class="swatch" style="background:#3C1518"></div><div class="item-info"><div class="item-name">Heeled Boots</div><div class="item-note">Chocolate · Knee-high</div></div></div>
+<div class="item"><div class="swatch" style="background: linear-gradient(135deg, #FFD700, #B8860B)"></div><div class="item-info"><div class="item-name">Gold Jewelry Set</div><div class="item-note">Hoops, pendant, rings</div></div></div>
+<div class="item"><div class="swatch" style="background:#722F37"></div><div class="item-info"><div class="item-name">Crossbody Bag</div><div class="item-note">Burgundy · Structured</div></div></div>
+<div class="item"><div class="swatch" style="background:#C35831"></div><div class="item-info"><div class="item-name">Scarf</div><div class="item-note">Terracotta · Blanket style</div></div></div>
+</div></div>
+
+<div class="mix-section">
+<div class="mix-title">🔀 Sample Outfit Combos</div>
+<div class="outfit"><div class="dot" style="background:#722F37"></div><span class="plus">+</span><div class="dot" style="background:#D4A574"></div><span class="plus">+</span><div class="dot" style="background:#3C1518"></div><div class="outfit-label">Burgundy wrap top + Tan trousers + Chocolate jacket</div></div>
+<div class="outfit"><div class="dot" style="background:#F5E6CA"></div><span class="plus">+</span><div class="dot" style="background:#556B2F"></div><span class="plus">+</span><div class="dot" style="background:#D4A574"></div><div class="outfit-label">Cream tee + Olive skirt + Tan cardigan</div></div>
+<div class="outfit"><div class="dot" style="background:#2F5D50"></div><span class="plus">+</span><div class="dot" style="background:#2a2a2a"></div><span class="plus">+</span><div class="dot" style="background:#C35831"></div><div class="outfit-label">Teal blouse + Black wide-legs + Terracotta blazer</div></div>
+<div class="outfit"><div class="dot" style="background:#D4842A"></div><span class="plus">+</span><div class="dot" style="background:#1B3A4B"></div><span class="plus">+</span><div class="dot" style="background:#556B2F"></div><div class="outfit-label">Amber cami + Navy flared pants + Olive utility jacket</div></div>
+<div class="outfit"><div class="dot" style="background:#3C1518"></div><span class="plus">+</span><div class="dot" style="background:#722F37"></div><span class="plus">+</span><div class="dot" style="background:#D4A574"></div><div class="outfit-label">Chocolate bodysuit + Burgundy pleated skirt + Tan boots</div></div>
+</div>
+
+<div class="stats">
+<strong>25</strong> pieces → <strong>50+</strong> outfit combinations<br>
+Every piece works with at least 3 others
+</div>
+
+<div class="tip">
+<strong>Inverted Triangle Tips:</strong> All tops are V-neck, scoop, or wrap style to streamline shoulders. All bottoms are wide-leg, A-line, or flared to add hip volume. Layers have soft/relaxed shoulders (no pads, no puffs). This is your formula!
+</div>
+
+<div class="footer">Mr. Chase Capsule Wardrobe 🎩🐕 · Deep Autumn · Inverted Triangle</div>
+</div>
+</body></html>
